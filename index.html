@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: The Extra Zero - a calm ledger-balancing puzzle for iPhone and iPad. Append one zero to selected pound amounts so the live column equals the printed total, across 90 ledger pages in six chapters plus a fresh daily ledger. Offline, premium, no ads, no in-app purchases.">
+<title>The Extra Zero - A Ledger-Balancing Logic Puzzle</title>
+<style>
+  @font-face { font-family:"Ledger Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Ledger Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Ledger Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Ledger Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Ledger Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#0d1a16; --bg2:#14251f; --panel:rgba(27,48,40,.94); --panel2:rgba(37,65,54,.88); --line:#3d5b4b;
+    --gold:#e6b85c; --gold-hi:#ffe1a1; --brass:#b98945; --paper:#f2e6c8; --paper-hi:#fbf3dd; --ink:#1c2a23; --red:#8e2f25; --red-hi:#ef9a8f; --sage:#9bd8a8; --text:#f3ead4; --muted:#c6b79c; --dim:#b5a68c; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Ledger Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(740px 520px at 82% 0%, rgba(230,184,92,.14), transparent 64%),
+    radial-gradient(620px 500px at 4% 24%, rgba(142,47,37,.16), transparent 66%),
+    radial-gradient(900px 620px at 50% 98%, rgba(61,91,75,.38), transparent 68%),
+    linear-gradient(180deg, #091310 0%, #14251f 54%, #0b1612 100%); }
+  .rules { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5; background-image:
+    repeating-linear-gradient(180deg, rgba(230,184,92,.055) 0 1px, transparent 1px 62px),
+    repeating-linear-gradient(90deg, rgba(155,216,168,.035) 0 1px, transparent 1px 62px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(9,19,16,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Ledger Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(230,184,92,.2); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.22em; color:var(--sage); font-weight:400; font-family:"Ledger Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Ledger Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--gold); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:68px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Ledger Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--gold); }
+  h1.title { margin:16px 0 4px; font-size:clamp(58px,8.4vw,104px); line-height:.86; letter-spacing:.005em; font-weight:900; color:#fff7e6; text-shadow:0 0 36px rgba(230,184,92,.2); }
+  h1.title span { display:block; color:var(--gold); }
+  .alert-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Ledger Mono",monospace; font-size:12px; letter-spacing:.06em; color:#f0c1ad; }
+  .alert-line i { width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px var(--gold); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:610px; color:#ecdfc9; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(27,48,40,.84); padding:5px 12px; font-family:"Ledger Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#f7ead5; }
+  .chips li.c { border-color:rgba(230,184,92,.68); color:var(--gold-hi); } .chips li.r { border-color:rgba(239,154,143,.55); color:var(--red-hi); } .chips li.a { border-color:rgba(155,216,168,.62); color:var(--sage); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Ledger Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:var(--gold); color:#1b1508; border-color:var(--gold); box-shadow:0 0 26px rgba(230,184,92,.2); }
+  .btn.ghost { color:var(--gold-hi); background:rgba(230,184,92,.06); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Ledger Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -7%; background:radial-gradient(circle, rgba(230,184,92,.2), rgba(142,47,37,.13) 55%, transparent 73%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:14px; border:1px solid rgba(230,184,92,.62); box-shadow:0 0 0 1px rgba(155,216,168,.18), 0 22px 54px rgba(0,0,0,.7); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(155,216,168,.56); }
+  .zero-ribbon { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%) rotate(-7deg); z-index:2; width:78px; height:78px; border-radius:50%; display:grid; place-items:center; background:#6f1f18; color:#ffe7d8; border:3px solid var(--gold); box-shadow:0 12px 34px rgba(0,0,0,.55); font-family:"Ledger Lato",sans-serif; font-weight:900; font-size:42px; }
+  section { padding:54px 22px; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Ledger Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:#fff7e6; }
+  .section-head p { margin:0; color:var(--muted); max-width:860px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:.85; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--gold-hi); } .loop .panel p { margin:0; color:#ecdfc9; font-size:15px; }
+  .loop .num { font-family:"Ledger Mono",monospace; display:inline-block; padding:2px 7px; color:#1b1508; background:var(--gold); font-size:13px; margin-bottom:10px; }
+  .ledger-strip { margin-top:20px; border:1px solid var(--line); background:linear-gradient(90deg, rgba(242,230,200,.97), rgba(242,230,200,.9)); color:var(--ink); padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; position:relative; overflow:hidden; }
+  .ledger-strip::before { content:""; position:absolute; left:34px; top:0; bottom:0; width:2px; background:rgba(142,47,37,.45); }
+  .ledger-strip .eq { font-family:"Ledger Mono",monospace; font-size:clamp(20px,3vw,30px); letter-spacing:.03em; padding-left:24px; }
+  .ledger-strip .eq b { color:var(--red); }
+  .ledger-strip small { font-family:"Ledger Mono",monospace; font-size:11px; letter-spacing:.1em; color:#485b4f; text-transform:uppercase; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fff7e6; }
+  .copy p { color:#ecdfc9; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#ecdfc9; } .copy li { margin-bottom:8px; } .copy li b { color:var(--gold-hi); }
+  .copy .eyebrow { font-family:"Ledger Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(230,184,92,.58); background:linear-gradient(180deg, rgba(37,65,54,.96), rgba(9,19,16,.98)); box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 46px rgba(230,184,92,.1); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(9,19,16,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .chapter { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .chapter span { font-family:"Ledger Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.12em; }
+  .chapter b { display:block; color:#fff7e6; font-size:17px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .chapter.c1 { border-top:2px solid var(--gold); } .chapter.c2 { border-top:2px solid var(--sage); } .chapter.c3 { border-top:2px solid #d6a268; }
+  .chapter.c4 { border-top:2px solid #e3c98e; } .chapter.c5 { border-top:2px solid #8fc7b4; } .chapter.c6 { border-top:2px solid #ffe1a1; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(27,48,40,.8); }
+  .stat b { display:block; font-family:"Ledger Mono",monospace; font-size:32px; color:var(--gold-hi); line-height:1; font-weight:400; } .stat span { font-family:"Ledger Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(27,48,40,.84); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(230,184,92,.24); } .gallery figcaption { padding:8px 4px 3px; font-family:"Ledger Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--gold-hi); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#ecdfc9; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--sage); } .modes .panel:nth-child(3)::before { background:#d6a268; }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:700px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#f7ead5; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="rules"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Extra Zero icon"><span>THE EXTRA ZERO<small>COMPILE ERRORS / VOLUME II / BOOK 11</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#chapters">Six chapters</a><a href="#gallery">Screens</a><a href="#daily">Daily ledger</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 11</div>
+    <h1 class="title">THE EXTRA<span>ZERO</span></h1>
+    <div class="alert-line"><i></i>ONE ZERO CHANGES THE COLUMN - SIX CHAPTERS, 90 LEDGER PAGES</div>
+    <p class="lede">A ruled ledger page under a green banker's lamp. Every line is a plain pound amount. Tap a line to append a single zero to its end and make it ten times larger. The page balances when the enlarged lines add up to the printed total at the top of the sheet. One extra mark per line, one honest total, one unique answer.</p>
+    <ul class="chips"><li class="c">90 ledger pages</li><li class="r">6 chapters</li><li class="a">8 Clerk's Notes</li><li>366 daily ledgers</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the ledger</a><a class="btn ghost" href="#how">How it plays</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Page one fresh: three pound amounts twelve, seven and six on cream ledger paper with a printed total of 133">
+    <img class="shift" src="web/shots/shot-03.jpg" alt="Page eight midway: one amount with an appended red zero and a live column below the printed total">
+    <div class="zero-ribbon" aria-hidden="true">0</div>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>Append a zero. Read the gap. Balance the column.</h2><p>Each page lists between three and eight positive whole-pound amounts and a bold printed total at the top. A line may carry one extra zero at a time: tapping it turns 42 into 420, and tapping it again returns 420 to 42. The live column adds the plain lines and the enlarged lines together. Exactly one subset of lines makes the live column equal the printed total on every page.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Read the printed total</h3><p>The top of each page shows the live column and the printed total in pounds. Every row below is a plain amount. An extra zero adds nine times the base amount to the column, so each line is either contributing its face value or ten times its face value. Compare the live column with the printed total: the gap tells you how much the extra zeros still have to supply.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Tap a line to append a zero</h3><p>Tap any line to append one red zero to its amount. The row glow turns gold, the zero is drawn in red ink and the badge reads EXTRA 0. Tap the same line again to remove the zero. Every tap counts as one change on the page, and the footer updates: SHORT BY when the column sits under the printed total, OVER BY when it sits above.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Seal the page</h3><p>When the live column agrees with the printed total to the last pound, the page is balanced and the wax seal drops. Reach it at par for CLEAN ENTRY, within four extra changes for STEADY ENTRY, or anywhere inside the budget for LATE ENTRY. The budget is par plus eight; if changes run out first the page reads AUDIT LIMIT, and you can UNDO one change or RESTART.</p></div>
+  </div>
+  <div class="ledger-strip">
+    <div class="eq">12 + 7 + 6 = 25 <b>&nbsp; -&gt; &nbsp;</b> 120 + 7 + 6 = 133</div>
+    <small>Page 1 / First Entry / par 1 / the coal line takes one extra zero</small>
+  </div>
+  <div class="stat-row"><div class="stat"><b>90</b><span>Ledger pages</span></div><div class="stat"><b>6</b><span>Chapters</span></div><div class="stat"><b>8</b><span>Clerk's Notes</span></div><div class="stat"><b>366</b><span>Daily ledgers</span></div></div>
+</div></section>
+
+<section id="chapters"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six chapters</div><h2>From a three-line first entry to an eight-line final audit.</h2><p>Each chapter holds fifteen pages. The opening chapter starts on three-line pages with one extra zero and adds a second zero on a few four-line entries. Later chapters grow to five, six, seven and finally eight lines, introduce larger sterling amounts, and ask you to hold the gap in mind while two or three zeros must land in exactly the right places.</p></div>
+  <div class="chapter-grid">
+    <div class="chapter c1"><span>CHAPTER I / 15 PAGES / 3-4 LINES / PAR 1-2</span><b>The Counting House</b><small>First entries. One zero is enough to start.</small></div>
+    <div class="chapter c2"><span>CHAPTER II / 15 PAGES / 4-5 LINES / PAR 1-2</span><b>The Clerk's Desk</b><small>Routine posting. Watch the gap.</small></div>
+    <div class="chapter c3"><span>CHAPTER III / 15 PAGES / 5-6 LINES / PAR 2</span><b>The Cheque Book</b><small>Drafts and stubs. Two zeros fit.</small></div>
+    <div class="chapter c4"><span>CHAPTER IV / 15 PAGES / 6 LINES / PAR 2-3</span><b>The Exchange Floor</b><small>Rates and transfers. Larger figures.</small></div>
+    <div class="chapter c5"><span>CHAPTER V / 15 PAGES / 6-7 LINES / PAR 2-3</span><b>The Night Audit</b><small>After closing. The column must still agree.</small></div>
+    <div class="chapter c6"><span>CHAPTER VI / 15 PAGES / 7-8 LINES / PAR 3-4</span><b>The Extra Zero</b><small>The final ledger. The longest columns.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A cream ledger page that fits in one hand.</h2><p>Deep green desk, warm cream paper ruled in faint brown lines, a red bookkeeping margin and dark ink amounts. An appended zero is printed in red ink and paired with an EXTRA 0 badge, so the change is carried by text and shape as well as colour. Every screen is drawn live at device resolution; the selected row glows gold, the running shortfall or overshoot sits under the page, and the wax seal stamps down when the column agrees.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="The Extra Zero title screen with a ledger icon carrying a red zero"><figcaption>The Extra Zero / title</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Page 1 fresh with twelve, seven and six pounds and a printed total of 133"><figcaption>Page 1 / First Entry</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Page 8 midway with the DRAYS line enlarged from 43 to 430"><figcaption>Page 8 / midway</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="Page 8 balanced overlay showing CLEAN ENTRY and GBP 1,091"><figcaption>Clean entry / par in two</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Chapter II page 16 Copying Ink with five pound amounts and one enlarged line"><figcaption>Chapter II / The Clerk's Desk</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Chapter IV page 46 Morning Fixing with six larger pound amounts"><figcaption>Chapter IV / The Exchange Floor</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Final page 90 The Last Extra Zero with eight lines and two enlarged amounts"><figcaption>Page 90 / The Extra Zero</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="Ledger Index with six chapter tabs and a grid of fifteen pages"><figcaption>Ledger Index / six chapters</figcaption></figure>
+    <figure><img src="web/shots/shot-09.jpg" alt="Clerk's Notes screen with four open note cards"><figcaption>Clerk's Notes / eight notes</figcaption></figure>
+    <figure><img src="web/shots/shot-10.jpg" alt="Note detail card on a dark green background"><figcaption>Note file / The Extra Zero</figcaption></figure>
+    <figure><img src="web/shots/shot-11.jpg" alt="How to Play manual with five rules on a cream paper card"><figcaption>How to Play / five rules</figcaption></figure>
+    <figure><img src="web/shots/shot-12.jpg" alt="Daily Ledger for 6 January with six lines and the sugar amount enlarged"><figcaption>Daily Ledger / one each day</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily ledger</div>
+    <h3>One fresh page every day.</h3>
+    <p>Each calendar date selects its own list of amounts, printed total and unique subset of extra zeros from a fixed seed, so every player balances the same page on the same day. All 366 dates of the leap-year cycle are covered, including 29 February. There is no streak to lose and no timer to beat.</p>
+    <ul><li><b>Clerk's Notes:</b> eight original ledger notes, each with a title and a short field note. Clearing the first page of each chapter files six notes, and pages 8 and 15 in the first chapter file the last two.</li><li><b>CLEAN ENTRY, STEADY ENTRY or LATE ENTRY:</b> balance the page at par for the clean mark, within four extra changes for steady, or inside the budget. Every page can be replayed to improve its mark.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network. Row taps, the wax-seal chime and warning tones are synthesized at runtime.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-12.jpg" alt="Daily Ledger screen for 6 January with six lines of amounts"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for careful reading</div><h2>Small enough for a coffee break. Deep enough for a long evening.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>One answer per page</h3><p>Every campaign page and every daily page was built with a stored solution subset and then checked by an independent brute-force enumeration of every possible subset of lines. A page enters the game only when exactly one subset of lines equals the printed total, and par is exactly the number of extra zeros in that subset.</p><small>All 90 ledger pages and 366 daily pages are verified by independent brute force.</small></div>
+    <div class="panel"><h3>No dead ends</h3><p>Every page gives eight spare changes beyond par, so the budget is par plus eight. If the limit is reached, UNDO lifts the last change and removes it from the count, while RESTART returns a clean page with every zero removed. HINT highlights the first line whose current state differs from the unique answer, without placing the zero for you.</p><small>Unlimited undo, restart and hints. No page is ever locked out.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 90 ledger pages, 366 daily ledgers and eight Clerk's Notes are on the device. Sound can be switched off in SETTINGS, and progress can be erased with a second confirming tap.</p><small>All chapters, pages, amounts, notes and rules are original puzzle fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>The lamp is lit. Read the first page.</h2><p>No real counting house, bank, exchange or historical ledger appears in The Extra Zero. Just ninety fictional pages, five short rules and eight notes waiting for a careful hand.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 The Extra Zero / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

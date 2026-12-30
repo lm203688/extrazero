@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - The Extra Zero</title>
+<style>
+  @font-face { font-family:"Ledger Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Ledger Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Ledger Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#0d1a16; --panel:rgba(27,48,40,.94); --line:#3d5b4b; --gold:#e6b85c; --gold-hi:#ffe1a1; --paper:#f2e6c8; --sage:#9bd8a8; --red:#ef9a8f; --text:#f3ead4; --muted:#c6b79c; --dim:#b5a68c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(230,184,92,.14), transparent 65%), radial-gradient(600px 420px at 4% 30%, rgba(142,47,37,.16), transparent 65%), linear-gradient(180deg,#091310,#14251f 55%,#091310); color:var(--text); font-family:"Ledger Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(9,19,16,.9); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Ledger Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--sage); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Ledger Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--gold); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Ledger Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:#fff7e6; }
+  .lede { font-size:18px; color:#ecdfc9; margin:0 0 24px; }
+  .contact { border:1px solid rgba(230,184,92,.6); background:linear-gradient(135deg, rgba(230,184,92,.11), rgba(27,48,40,.9)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Ledger Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Ledger Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:#fff7e6; padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#ecdfc9; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#ecdfc9; } .faq li { margin-bottom:6px; } .faq li b { color:var(--gold-hi); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#f7ead5; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="The Extra Zero icon"><span>THE EXTRA ZERO<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Append a zero. Balance the column.</h1>
+  <p class="lede">The Extra Zero is a solo offline ledger-balancing puzzle. If a page looks stuck or a tap does not append the zero you expected, start here. Every rule is also one tap away in HOW TO PLAY inside the game.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the page number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I balance a page?</h2>
+    <p>Each page lists positive whole-pound amounts in pounds sterling and a printed total at the top. Tapping a line appends one zero to its amount, turning 42 into 420; tapping it again removes that zero and returns it to 42. The live column is the sum of every line using its current value: plain lines count at face value, lines with an extra zero count at ten times their base. The page is balanced when the live column equals the printed total exactly.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>How much does one extra zero add?</h2>
+    <p>Appending one zero makes a line ten times its base value, so it adds nine times its base amount to the live column. If the live column is short of the printed total, the gap shows how much the extra zeros must still supply. If the live column is over the printed total, some appended zero has to come out again. The footer always shows SHORT BY or OVER BY in pounds.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>Can I append more than one zero to a line?</h2>
+    <p>No. Each line carries at most one extra zero at a time. Tap once to append it and tap again to remove it. Removing a zero and adding it back are both legitimate moves: they give you room to test a line, and they still cost changes on the page.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What are changes, par and the page budget?</h2>
+    <p>Every row tap is one change, whether it appends or removes a zero. Par is the number of extra zeros in the unique answer subset, because a clean balance taps only those lines once. Every page gives eight spare changes beyond par, so the budget is par plus eight. The footer shows CHANGES used out of the budget. UNDO lifts the most recent change and lowers the count by one. RESTART removes every zero and resets the count to zero. If the count reaches the budget before the column balances, the page reads AUDIT LIMIT REACHED; tap UNDO or RESTART.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>What is the difference between CLEAN ENTRY, STEADY ENTRY and LATE ENTRY?</h2>
+    <p>Balancing the page in exactly par changes earns CLEAN ENTRY. Balancing within four extra changes over par earns STEADY ENTRY. Balancing anywhere else inside the budget earns LATE ENTRY. You can replay any balanced page from its sealed view and a better rating replaces the old one.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>What does HINT do?</h2>
+    <p>HINT points to the first line whose current zero state differs from the unique answer and names it in the message line. It never appends or removes a zero for you and costs no change. If every line already matches the answer, HINT says so; at that point the column will already have balanced as soon as the last matching change landed.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>How many pages, chapters and Clerk's Notes are there?</h2>
+    <p>There are 90 ledger pages across six chapters of fifteen: <b>The Counting House</b> (3-4 lines, par 1-2), <b>The Clerk's Desk</b> (4-5 lines, par 1-2), <b>The Cheque Book</b> (5-6 lines, par 2), <b>The Exchange Floor</b> (6 lines, par 2-3), <b>The Night Audit</b> (6-7 lines, par 2-3) and <b>The Extra Zero</b> (7-8 lines, par 3-4). The eight Clerk's Notes are <b>The Margin Line</b>, <b>The Ruled Column</b>, <b>The Cheque Stub</b>, <b>The Telephone Rate</b>, <b>The Night Audit</b>, <b>The Extra Zero</b>, <b>The Spare Zero</b> and <b>The Wax Seal</b>.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>How do Clerk's Notes unlock?</h2>
+    <p>Balancing the first page of each chapter files six notes, at pages 1, 16, 31, 46, 61 and 76. Balancing page 8 files The Spare Zero and balancing page 15 files The Wax Seal, so the full set of eight is reachable inside the campaign. A note card records the note title, its number and a short field note. Locked cards are dimmed and ignore taps.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>What is the Daily Ledger?</h2>
+    <p>One seeded ledger for each calendar date, the same for every player. All 366 dates of the leap-year cycle, including 29 February, each have their own amounts, printed total and unique answer subset. It uses the same rules as the campaign. Balancing it stores the best rating you have earned that date; there is no streak, no timer and no penalty for missing a day. Open it from the title screen at any time to see your stored result or replay it.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>Are these real institutions or financial advice?</h2>
+    <p>No. Every chapter, ledger page, amount, note and rule in The Extra Zero is original puzzle fiction written for the game. The counting-house setting is a fictional backdrop. The pages are made-up arithmetic puzzles, not records of any real bank, counting house, exchange, company, person, event or document, and nothing in the game is financial, accounting, tax or legal advice.</p>
+  </div>
+  <div class="faq" data-q="11"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. The Extra Zero is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap. You can also switch the synthesized sound effects on or off in SETTINGS. Deleting and reinstalling the app also resets progress to a clean profile.</p>
+  </div>
+  <div class="faq" data-q="12"><h2>Accessibility, readability and the first-run coach</h2>
+    <p>On first launch a short coach card explains the rule in one sentence and opens page 1 with one tap; tapping the COAL line once balances the page, so the first meaningful move takes two taps in total. Every state is readable without colour alone: an appended zero is printed in red ink and paired with an EXTRA 0 badge, the selected row carries a gold outline and brackets, and the footer names SHORT BY or OVER BY in text. Controls are at least 44 logical pixels high, text meets contrast targets, sound is optional, and the layout reflows for tall phones and tablets.</p>
+  </div>
+  <div class="faq" data-q="13"><h2>I think a page cannot be solved, or my progress did not save. What should I do?</h2>
+    <p>Every campaign page and every daily page was generated with a stored solution subset and is independently checked by a brute-force enumeration of every possible subset of lines; a page enters the game only when exactly one subset equals the printed total. Before each build the rule engine is re-checked by more than 105,000 automated rule assertions, the interface passes more than 1,700 automated UI checks, and the full 90-page campaign is balanced end-to-end in the automated UI test. If a page looks impossible, first tap RESTART to open its clean original page, then compute each line's contribution gap: an appended zero adds nine times that line's base. If it still fails, email the page number or daily date, a screenshot and your device details.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 The Extra Zero / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>
