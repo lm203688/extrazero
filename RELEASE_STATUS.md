@@ -9,7 +9,7 @@
 - App Apple ID: pending App Store Connect web record (API create returns 403; ASC web login expired)
 - GitHub repo: https://github.com/lm203688/extrazero (main commit 1822d81a4a438a9704a0d000e62effbf059845ce)
 - Pages: https://lm203688.github.io/extrazero/ , /privacy.html and /support.html all HTTP 200
-- CI: extrazero-ci run 52701102454 success; Pages run 52701095949 success
+- CI: extrazero-ci run 52712294200 success; Pages run 52712292344 success (earlier 52701102454 / 52701095949 also success)
 - Public App Store page (after release): pending
 
 ## Completed
@@ -23,7 +23,8 @@
 - Static Pages index, privacy and support pages written with ASCII guard and deployed; all three URLs return HTTP 200.
 - godot_quality_gate.py: zero FAIL and zero WARN after frame generation; Q9 confirmed with live gameplay first frame on both device classes.
 - Review demo recording rendered and trimmed: review/extrazero-1.0-review-recording.mp4, 720x1280, 20 fps, 91.6 s, H.264 yuv420p, 1,048,693 bytes, md5 17b8b8f39e556a2663dbfe9868964217; no black frames; contact sheet inspected. Workflow run 52706861931 success, artifact 18221653366.
-- ASC metadata writer and archive workflow prepared locally (setup.py, extrazero-ios-archive.yml, deploy_workflow.py); bundle id registered via API (TL9TUANMZ3).
+- ASC metadata writer and archive scripts prepared locally (setup.py, get_ids.py, attach_recording.py, submit.py, asc_bind.py); bundle id registered via API (TL9TUANMZ3).
+- Xcode 27 / iOS 27 archive preflight on lm203688/followdeck-ios workflow extrazero-ios-archive.yml run 52712339613 success (upload skipped by design): Godot 4.8 export, signing profile, archive, App Store Connect export and IPA verification all passed. Ready to re-dispatch with upload=true as soon as the ASC App record exists.
 
 ## Next gates
 
